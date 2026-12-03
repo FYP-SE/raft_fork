@@ -44,6 +44,20 @@ CONSTANTS
     \* @type: Int;
     Nil
 
+\* HeirRaft O7 (heirraft-isr) extension. HeirMode selects the rule set:
+\*   "off"    : stock etcd raft (heir variables never change).
+\*   "naive"  : O7 rule (1) commit needs majority AND current heir's ack,
+\*              rule (2) relaxed vote for the announced heir, heir change
+\*              with no extra commit condition.
+\*   "doc"    : naive + the candidate fix from HEIRRAFT_DESIGN_REVIEW 3.3:
+\*              commit i only with a majority Q where, for every q in Q, the
+\*              heir q last acknowledged hearing about has also acked i.
+\*   "strict" : naive + every q in Q (other than the leader) must have
+\*              acknowledged the leader's CURRENT heir announcement.
+\* HeirOwnTermGuard: a heir may be set only once the leader's commitIndex
+\* points at an entry of its own term.
+CONSTANTS HeirMode, HeirOwnTermGuard
+
 \* Message types:
 CONSTANTS 
     \* @type: Str;
@@ -140,11 +154,22 @@ configVars == <<config, reconfigCount>>
 VARIABLE 
     durableState
 
+\* HeirRaft O7 variables.
+\* heir[i]      : leader i's current heir (Nil = no heir).
+\* heirSeq[i]   : number of heir announcements leader i made in its term.
+\* knownHeir[i] : latest heir announcement server i accepted,
+\*                [term, seq, heir]; kept across restarts (pessimistic).
+\* ackedHeir[i][j] : on leader i, the newest announcement [seq, heir] that
+\*                follower j acknowledged in a successful MsgAppResp of
+\*                leader i's term (seq = -1: none yet).
+VARIABLE heir, heirSeq, knownHeir, ackedHeir
+heirVars == <<heir, heirSeq, knownHeir, ackedHeir>>
+
 \* End of per server variables.
 ----
 
 \* All variables; used for stuttering (asserting state hasn't changed).
-vars == <<messageVars, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+vars == <<messageVars, serverVars, candidateVars, leaderVars, logVars, configVars, durableState, heirVars>>
 
 
 ----
@@ -259,7 +284,14 @@ InitDurableState ==
         config |-> config[i]
     ]]
 
-Init == /\ InitMessageVars
+NoAck == [seq |-> -1, heir |-> Nil]
+InitHeirVars == /\ heir      = [i \in Server |-> Nil]
+                /\ heirSeq   = [i \in Server |-> 0]
+                /\ knownHeir = [i \in Server |-> [term |-> 0, seq |-> 0, heir |-> Nil]]
+                /\ ackedHeir = [i \in Server |-> [j \in Server |-> NoAck]]
+
+Init == /\ InitHeirVars
+        /\ InitMessageVars
         /\ InitServerVars
         /\ InitCandidateVars
         /\ InitLeaderVars
@@ -285,7 +317,7 @@ Restart(i) ==
     /\ votedFor' = [votedFor EXCEPT ![i] = durableState[i].votedFor]
     /\ log' = [log EXCEPT ![i] = SubSeq(@, 1, durableState[i].log)]
     /\ config' = [config EXCEPT ![i] = durableState[i].config]
-    /\ UNCHANGED <<messages, durableState, reconfigCount>>
+    /\ UNCHANGED <<heirVars, messages, durableState, reconfigCount>>
 
 \* Server i times out and starts a new election.
 \* @type: Int => Bool;
@@ -296,7 +328,7 @@ Timeout(i) == /\ state[i] \in {Follower, Candidate}
               /\ votedFor' = [votedFor EXCEPT ![i] = i]
               /\ votesResponded' = [votesResponded EXCEPT ![i] = {}]
               /\ votesGranted'   = [votesGranted EXCEPT ![i] = {}]
-              /\ UNCHANGED <<messageVars, leaderVars, logVars, configVars, durableState>>
+              /\ UNCHANGED <<heirVars, messageVars, leaderVars, logVars, configVars, durableState>>
 
 \* Candidate i sends j a RequestVote request.
 \* @type: (Int, Int) => Bool;
@@ -315,7 +347,7 @@ RequestVote(i, j) ==
                    mvoteGranted     |-> TRUE,
                    msource          |-> i,
                    mdest            |-> i])
-    /\ UNCHANGED <<messages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, messages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 \* Leader i sends j an AppendEntries request containing entries in [b,e) range.
 \* N.B. range is right open
@@ -344,9 +376,11 @@ AppendEntriesInRangeToPeer(subtype, i, j, range) ==
                     mprevLogTerm   |-> prevLogTerm,
                     mentries       |-> entries,
                     mcommitIndex   |-> commit,
+                    mheir          |-> heir[i],
+                    mheirSeq       |-> heirSeq[i],
                     msource        |-> i,
                     mdest          |-> j])
-          /\ UNCHANGED <<messages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>> 
+          /\ UNCHANGED <<heirVars, messages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>> 
 
 \* etcd leader sends MsgAppResp to itself immediately after appending log entry 
 AppendEntriesToSelf(i) ==
@@ -356,9 +390,12 @@ AppendEntriesToSelf(i) ==
              mterm           |-> currentTerm[i],
              msuccess        |-> TRUE,
              mmatchIndex     |-> Len(log[i]),
+             mheirTerm       |-> 0,
+             mheirSeq        |-> -1,
+             mheir           |-> Nil,
              msource         |-> i,
              mdest           |-> i])
-    /\ UNCHANGED <<messages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, messages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 AppendEntries(i, j, range) ==
     AppendEntriesInRangeToPeer("app", i, j, range)
@@ -378,7 +415,10 @@ BecomeLeader(i) ==
     /\ state'      = [state EXCEPT ![i] = Leader]
     /\ matchIndex' = [matchIndex EXCEPT ![i] =
                          [j \in Server |-> IF j = i THEN Len(log[i]) ELSE 0]]
-    /\ UNCHANGED <<messageVars, currentTerm, votedFor, pendingConfChangeIndex, candidateVars, logVars, configVars, durableState>>
+    /\ heir'      = [heir EXCEPT ![i] = Nil]
+    /\ heirSeq'   = [heirSeq EXCEPT ![i] = 0]
+    /\ ackedHeir' = [ackedHeir EXCEPT ![i] = [j \in Server |-> NoAck]]
+    /\ UNCHANGED <<knownHeir, messageVars, currentTerm, votedFor, pendingConfChangeIndex, candidateVars, logVars, configVars, durableState>>
     
 Replicate(i, v, t) == 
     /\ t \in {ValueEntry, ConfigEntry}
@@ -393,7 +433,7 @@ Replicate(i, v, t) ==
 \* @type: (Int, Int) => Bool;
 ClientRequest(i, v) ==
     /\ Replicate(i, [val |-> v], ValueEntry)
-    /\ UNCHANGED <<messageVars, serverVars, candidateVars, leaderVars, commitIndex, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, candidateVars, leaderVars, commitIndex, configVars, durableState>>
 
 \* Leader i advances its commitIndex.
 \* This is done as a separate step from handling AppendEntries responses,
@@ -403,12 +443,26 @@ ClientRequest(i, v) ==
 AdvanceCommitIndex(i) ==
     /\ state[i] = Leader
     /\ LET \* The set of servers that agree up through index.
-           Agree(index) == {k \in GetConfig(i) : matchIndex[i][k] >= index}
+           Agree0(index) == {k \in GetConfig(i) : matchIndex[i][k] >= index}
+           \* O7: which acks may count towards the commit quorum
+           Counts(k, index) ==
+               CASE HeirMode \in {"off", "naive"} -> TRUE
+                 [] HeirMode = "doc"    -> \/ k = i
+                                           \/ ackedHeir[i][k].heir = Nil
+                                           \/ matchIndex[i][ackedHeir[i][k].heir] >= index
+                 [] HeirMode = "strict" -> \/ k = i
+                                           \/ ackedHeir[i][k].seq = heirSeq[i]
+           Agree(index) == {k \in Agree0(index) : Counts(k, index)}
+           \* O7 rule (1): the current heir must have acked index
+           HeirOK(index) == \/ HeirMode = "off"
+                            \/ heir[i] = Nil
+                            \/ matchIndex[i][heir[i]] >= index
            logSize == Len(log[i])
            \* logSize == MaxLogLength
            \* The maximum indexes for which a quorum agrees
            agreeIndexes == {index \in 1..logSize :
-                                Agree(index) \in Quorum(GetConfig(i))}
+                                /\ Agree(index) \in Quorum(GetConfig(i))
+                                /\ HeirOK(index)}
            \* New value for commitIndex'[i]
            newCommitIndex ==
               IF /\ agreeIndexes /= {}
@@ -419,9 +473,34 @@ AdvanceCommitIndex(i) ==
                   commitIndex[i]
        IN
         /\ CommitTo(i, newCommitIndex)
-    /\ UNCHANGED <<messageVars, serverVars, candidateVars, leaderVars, log, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, candidateVars, leaderVars, log, configVars, durableState>>
 
     
+\* O7 heir change. Leader i makes h its heir. h must hold every entry the
+\* leader knows committed (Match >= commitIndex). The announcement rides on
+\* every following AppendEntries/heartbeat (mheir, mheirSeq).
+SetHeir(i, h) ==
+    /\ HeirMode # "off"
+    /\ state[i] = Leader
+    /\ h \in GetConfig(i) \ {i}
+    /\ h # heir[i]
+    /\ matchIndex[i][h] >= commitIndex[i]
+    /\ HeirOwnTermGuard => /\ commitIndex[i] > 0
+                           /\ log[i][commitIndex[i]].term = currentTerm[i]
+    /\ heir'    = [heir EXCEPT ![i] = h]
+    /\ heirSeq' = [heirSeq EXCEPT ![i] = @ + 1]
+    /\ UNCHANGED <<knownHeir, ackedHeir, messageVars, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+
+\* O7 heir drop (slow or crashed heir; the adaptive ack-time trigger is
+\* abstracted to "may happen at any time"). Starts the no-heir window.
+DropHeir(i) ==
+    /\ HeirMode # "off"
+    /\ state[i] = Leader
+    /\ heir[i] # Nil
+    /\ heir'    = [heir EXCEPT ![i] = Nil]
+    /\ heirSeq' = [heirSeq EXCEPT ![i] = @ + 1]
+    /\ UNCHANGED <<knownHeir, ackedHeir, messageVars, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+
 \* Leader i adds a new server j or promote learner j
 AddNewServer(i, j) ==
     /\ state[i] = Leader
@@ -432,8 +511,8 @@ AddNewServer(i, j) ==
             /\ pendingConfChangeIndex' = [pendingConfChangeIndex EXCEPT ![i]=Len(log'[i])]
        ELSE 
             /\ Replicate(i, <<>>, ValueEntry)
-            /\ UNCHANGED <<pendingConfChangeIndex>>
-    /\ UNCHANGED <<messageVars, serverVars, candidateVars, matchIndex, commitIndex, configVars, durableState>>
+            /\ UNCHANGED <<heirVars, pendingConfChangeIndex>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, candidateVars, matchIndex, commitIndex, configVars, durableState>>
 
 \* Leader i adds a leaner j to the cluster.
 AddLearner(i, j) ==
@@ -445,8 +524,8 @@ AddLearner(i, j) ==
             /\ pendingConfChangeIndex' = [pendingConfChangeIndex EXCEPT ![i]=Len(log'[i])]
        ELSE 
             /\ Replicate(i, <<>>, ValueEntry)
-            /\ UNCHANGED <<pendingConfChangeIndex>>
-    /\ UNCHANGED <<messageVars, serverVars, candidateVars, matchIndex, commitIndex, configVars, durableState>>
+            /\ UNCHANGED <<heirVars, pendingConfChangeIndex>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, candidateVars, matchIndex, commitIndex, configVars, durableState>>
 
 \* Leader i removes a server j (possibly itself) from the cluster.
 DeleteServer(i, j) ==
@@ -458,8 +537,8 @@ DeleteServer(i, j) ==
             /\ pendingConfChangeIndex' = [pendingConfChangeIndex EXCEPT ![i]=Len(log'[i])]
        ELSE 
             /\ Replicate(i, <<>>, ValueEntry)
-            /\ UNCHANGED <<pendingConfChangeIndex>>
-    /\ UNCHANGED <<messageVars, serverVars, candidateVars, matchIndex, commitIndex, configVars, durableState>>
+            /\ UNCHANGED <<heirVars, pendingConfChangeIndex>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, candidateVars, matchIndex, commitIndex, configVars, durableState>>
 
 ApplySimpleConfChange(i) ==
     /\ ~IsJointConfig(i)
@@ -471,13 +550,13 @@ ApplySimpleConfChange(i) ==
             /\ IF state[i] = Leader /\ pendingConfChangeIndex[i] >= k THEN 
                 /\ reconfigCount' = reconfigCount + 1
                 /\ pendingConfChangeIndex' = [pendingConfChangeIndex EXCEPT ![i] = 0]
-               ELSE UNCHANGED <<reconfigCount, pendingConfChangeIndex>>
-            /\ UNCHANGED <<messageVars, serverVars, candidateVars, matchIndex, logVars, durableState>>
+               ELSE UNCHANGED <<heirVars, reconfigCount, pendingConfChangeIndex>>
+            /\ UNCHANGED <<heirVars, messageVars, serverVars, candidateVars, matchIndex, logVars, durableState>>
     
 Ready(i) ==
     /\ PersistState(i)
     /\ SendPendingMessages(i)
-    /\ UNCHANGED <<serverVars, leaderVars, candidateVars, logVars, configVars, logVars>>
+    /\ UNCHANGED <<heirVars, serverVars, leaderVars, candidateVars, logVars, configVars, logVars>>
 
 BecomeFollowerOfTerm(i, t) ==
     /\ currentTerm'    = [currentTerm EXCEPT ![i] = t]
@@ -485,12 +564,12 @@ BecomeFollowerOfTerm(i, t) ==
     /\ IF currentTerm[i] # t THEN  
             votedFor' = [votedFor    EXCEPT ![i] = Nil]
        ELSE 
-            UNCHANGED <<votedFor>>
+            UNCHANGED <<heirVars, votedFor>>
 
 StepDownToFollower(i) ==
     /\ state[i] \in {Leader, Candidate}
     /\ BecomeFollowerOfTerm(i, currentTerm[i])
-    /\ UNCHANGED <<messageVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, messageVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 ----
 \* Message handlers
@@ -503,8 +582,15 @@ HandleRequestVoteRequest(i, j, m) ==
     LET logOk == \/ m.mlastLogTerm > LastTerm(log[i])
                  \/ /\ m.mlastLogTerm = LastTerm(log[i])
                     /\ m.mlastLogIndex >= Len(log[i])
+        \* O7 rule (2): grant the announced heir when both last log terms
+        \* equal the term of the announcement, even if i has extra entries.
+        heirGrant == /\ HeirMode # "off"
+                     /\ knownHeir[i].heir = j
+                     /\ knownHeir[i].term > 0
+                     /\ m.mlastLogTerm = knownHeir[i].term
+                     /\ LastTerm(log[i]) = knownHeir[i].term
         grant == /\ m.mterm = currentTerm[i]
-                 /\ logOk
+                 /\ logOk \/ heirGrant
                  /\ votedFor[i] \in {Nil, j}
     IN /\ m.mterm <= currentTerm[i]
        /\ \/ grant  /\ votedFor' = [votedFor EXCEPT ![i] = j]
@@ -515,7 +601,7 @@ HandleRequestVoteRequest(i, j, m) ==
                  msource      |-> i,
                  mdest        |-> j],
                  m)
-       /\ UNCHANGED <<state, currentTerm, candidateVars, leaderVars, logVars, configVars, durableState>>
+       /\ UNCHANGED <<heirVars, state, currentTerm, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 \* Server i receives a RequestVote response from server j with
 \* m.mterm = currentTerm[i].
@@ -530,32 +616,48 @@ HandleRequestVoteResponse(i, j, m) ==
           /\ votesGranted' = [votesGranted EXCEPT ![i] =
                                   votesGranted[i] \cup {j}]
        \/ /\ ~m.mvoteGranted
-          /\ UNCHANGED <<votesGranted>>
+          /\ UNCHANGED <<heirVars, votesGranted>>
     /\ Discard(m)
-    /\ UNCHANGED <<pendingMessages, serverVars, votedFor, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, pendingMessages, serverVars, votedFor, leaderVars, logVars, configVars, durableState>>
 
 \* @type: (Int, Int, AEREQT, Bool) => Bool;
+\* O7: follower i accepts a newer heir announcement carried by m.
+\* Applied to every AppendEntries/heartbeat of the current term, also when
+\* the log check rejects it (pessimistic: the leader may never learn it).
+AdoptHeir(i, m) ==
+    IF /\ HeirMode # "off"
+       /\ m.mterm = currentTerm[i]
+       /\ \/ m.mterm > knownHeir[i].term
+          \/ /\ m.mterm = knownHeir[i].term
+             /\ m.mheirSeq > knownHeir[i].seq
+    THEN knownHeir' = [knownHeir EXCEPT ![i] = [term |-> m.mterm, seq |-> m.mheirSeq, heir |-> m.mheir]]
+    ELSE UNCHANGED knownHeir
+
 RejectAppendEntriesRequest(i, j, m, logOk) ==
     /\ \/ m.mterm < currentTerm[i]
        \/ /\ m.mterm = currentTerm[i]
           /\ state[i] = Follower
           /\ \lnot logOk
+    /\ AdoptHeir(i, m)
     /\ Reply([mtype           |-> AppendEntriesResponse,
               msubtype        |-> "app",
               mterm           |-> currentTerm[i],
               msuccess        |-> FALSE,
               mmatchIndex     |-> 0,
+              mheirTerm       |-> knownHeir'[i].term,
+              mheirSeq        |-> knownHeir'[i].seq,
+              mheir           |-> knownHeir'[i].heir,
               msource         |-> i,
               mdest           |-> j],
               m)
-    /\ UNCHANGED <<serverVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heir, heirSeq, ackedHeir, serverVars, logVars, configVars, durableState>>
 
 \* @type: (Int, MSG) => Bool;
 ReturnToFollowerState(i, m) ==
     /\ m.mterm = currentTerm[i]
     /\ state[i] = Candidate
     /\ state' = [state EXCEPT ![i] = Follower]
-    /\ UNCHANGED <<messageVars, currentTerm, votedFor, logVars, configVars, durableState>> 
+    /\ UNCHANGED <<heirVars, messageVars, currentTerm, votedFor, logVars, configVars, durableState>> 
 
 HasNoConflict(i, index, ents) ==
     /\ index <= Len(log[i]) + 1
@@ -573,15 +675,19 @@ AppendEntriesAlreadyDone(i, j, index, m) ==
             IF m.msubtype = "heartbeat" THEN CommitTo(i, m.mcommitIndex) ELSE UNCHANGED commitIndex
        ELSE 
             CommitTo(i, Min({m.mcommitIndex, m.mprevLogIndex+Len(m.mentries)}))
+    /\ AdoptHeir(i, m)
     /\ Reply([  mtype           |-> AppendEntriesResponse,
                 msubtype        |-> m.msubtype,
                 mterm           |-> currentTerm[i],
                 msuccess        |-> TRUE,
                 mmatchIndex     |-> IF m.msubtype = "heartbeat" \/ index > commitIndex[i] THEN m.mprevLogIndex+Len(m.mentries) ELSE commitIndex[i],
+                mheirTerm       |-> knownHeir'[i].term,
+                mheirSeq        |-> knownHeir'[i].seq,
+                mheir           |-> knownHeir'[i].heir,
                 msource         |-> i,
                 mdest           |-> j],
                 m)
-    /\ UNCHANGED <<serverVars, log, configVars, durableState>>
+    /\ UNCHANGED <<heir, heirSeq, ackedHeir, serverVars, log, configVars, durableState>>
 
 \* @type: (Int, Int, AEREQT) => Bool;
 ConflictAppendEntriesRequest(i, index, m) ==
@@ -589,7 +695,7 @@ ConflictAppendEntriesRequest(i, index, m) ==
     /\ index > commitIndex[i]
     /\ ~HasNoConflict(i, index, m.mentries)
     /\ log' = [log EXCEPT ![i] = SubSeq(@, 1, Len(@) - 1)]
-    /\ UNCHANGED <<messageVars, serverVars, commitIndex, durableState>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, commitIndex, durableState>>
 
 \* @type: (Int, AEREQT) => Bool;
 NoConflictAppendEntriesRequest(i, index, m) ==
@@ -597,7 +703,7 @@ NoConflictAppendEntriesRequest(i, index, m) ==
     /\ index > commitIndex[i]
     /\ HasNoConflict(i, index, m.mentries)
     /\ log' = [log EXCEPT ![i] = @ \o SubSeq(m.mentries, Len(@)-index+2, Len(m.mentries))]
-    /\ UNCHANGED <<messageVars, serverVars, commitIndex, durableState>>
+    /\ UNCHANGED <<heirVars, messageVars, serverVars, commitIndex, durableState>>
 
 \* @type: (Int, Int, Bool, AEREQT) => Bool;
 AcceptAppendEntriesRequest(i, j, logOk, m) ==
@@ -634,11 +740,16 @@ HandleAppendEntriesResponse(i, j, m) ==
     /\ m.mterm = currentTerm[i]
     /\ \/ /\ m.msuccess \* successful
           /\ matchIndex' = [matchIndex EXCEPT ![i][j] = Max({@, m.mmatchIndex})]
+          /\ ackedHeir' = IF /\ HeirMode # "off"
+                             /\ m.mheirTerm = currentTerm[i]
+                             /\ m.mheirSeq > ackedHeir[i][j].seq
+                          THEN [ackedHeir EXCEPT ![i][j] = [seq |-> m.mheirSeq, heir |-> m.mheir]]
+                          ELSE ackedHeir
           /\ UNCHANGED <<pendingConfChangeIndex>>
        \/ /\ \lnot m.msuccess \* not successful
-          /\ UNCHANGED <<leaderVars>>
+          /\ UNCHANGED <<ackedHeir, leaderVars>>
     /\ Discard(m)
-    /\ UNCHANGED <<pendingMessages, serverVars, candidateVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heir, heirSeq, knownHeir, pendingMessages, serverVars, candidateVars, logVars, configVars, durableState>>
 
 \* Any RPC with a newer term causes the recipient to advance its term first.
 \* @type: (Int, Int, MSG) => Bool;
@@ -646,14 +757,14 @@ UpdateTerm(i, j, m) ==
     /\ m.mterm > currentTerm[i]
     /\ BecomeFollowerOfTerm(i, m.mterm)
        \* messages is unchanged so m can be processed further.
-    /\ UNCHANGED <<messageVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, messageVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 \* Responses with stale terms are ignored.
 \* @type: (Int, Int, MSG) => Bool;
 DropStaleResponse(i, j, m) ==
     /\ m.mterm < currentTerm[i]
     /\ Discard(m)
-    /\ UNCHANGED <<pendingMessages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, pendingMessages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 \* Receive a message.
 ReceiveDirect(m) ==
@@ -689,7 +800,7 @@ NextAppendEntriesResponse == \E m \in DOMAIN messages : m.mtype = AppendEntriesR
 DuplicateMessage(m) ==
     /\ m \in DOMAIN messages
     /\ messages' = WithMessage(m, messages)
-    /\ UNCHANGED <<pendingMessages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, pendingMessages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 \* The network drops a message
 \* @type: MSG => Bool;
@@ -697,7 +808,7 @@ DropMessage(m) ==
     \* Do not drop loopback messages
     \* /\ m.msource /= m.mdest
     /\ Discard(m)
-    /\ UNCHANGED <<pendingMessages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
+    /\ UNCHANGED <<heirVars, pendingMessages, serverVars, candidateVars, leaderVars, logVars, configVars, durableState>>
 
 ----
 
@@ -715,6 +826,8 @@ NextAsync ==
     \/ \E i \in Server : Timeout(i)
     \/ \E i \in Server : Ready(i)
     \/ \E i \in Server : StepDownToFollower(i)
+    \/ \E i, h \in Server : SetHeir(i, h)
+    \/ \E i \in Server : DropHeir(i)
         
 NextCrash == \E i \in Server : Restart(i)
 
@@ -867,6 +980,33 @@ LeaderCompletenessInv ==
                 currentTerm[l] > entry.term =>
                 \* have the entry at the same log position
                 log[l][idx] = entry
+
+\* O7: the leader's current heir holds every entry the leader has committed.
+HeirHoldsCommittedInv ==
+    \A i \in Server :
+        (state[i] = Leader /\ heir[i] # Nil) => IsPrefix(Committed(i), log[heir[i]])
+
+\* No committed entry lost: every entry some server has committed is held,
+\* at the same index, by every leader of a higher term.
+\* (LeaderCompletenessInv states the same but errors instead of failing
+\* when the leader's log is too short.)
+NoCommittedLossInv ==
+    \A i \in Server, l \in CurrentLeaders :
+        \A idx \in 1..Min({commitIndex[i], Len(log[i])}) :
+            currentTerm[l] > log[i][idx].term =>
+                /\ idx <= Len(log[l])
+                /\ log[l][idx] = log[i][idx]
+
+\* O7 (diagnostic, stronger than needed): if server v could grant its
+\* believed heir h under rule (2), h holds every entry committed anywhere.
+BelievedHeirHoldsCommittedInv ==
+    \A v, k \in Server :
+        LET h == knownHeir[v].heir IN
+        (/\ HeirMode # "off"
+         /\ h # Nil
+         /\ knownHeir[v].term > 0
+         /\ LastTerm(log[v]) = knownHeir[v].term
+         /\ LastTerm(log[h]) = knownHeir[v].term) => IsPrefix(Committed(k), log[h])
 
 \* Any entry committed by leader shall be persisted already
 CommittedIsDurableInv ==
