@@ -1,0 +1,3004 @@
+TLC2 Version 2026.12.01.201816 (rev: faafd17)
+Running breadth-first search Model-Checking with fp 123 and seed -1043267936500565217 with 1 worker on 12 cores with 29127MB heap and 64MB offheap memory [pid: 17141] (Linux 6.8.0-147-generic amd64, Ubuntu 17.0.21.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/kmt/piyumi/fyp/heirraft/raft_fork/tla/MCheirWitness.tla
+Parsing file /home/kmt/piyumi/fyp/heirraft/raft_fork/tla/MCetcdraft.tla
+Parsing file /tmp/tlc-10746296568148661923/_TLCTrace.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /home/kmt/piyumi/fyp/heirraft/raft_fork/tla/etcdraft.tla
+Parsing file /tmp/tlc-10746296568148661923/Naturals.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-10746296568148661923/Integers.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-10746296568148661923/Bags.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Bags.tla)
+Parsing file /tmp/tlc-10746296568148661923/FiniteSets.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-10746296568148661923/Sequences.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-10746296568148661923/SequencesExt.tla (jar:file:/home/kmt/tools/tla/CommunityModules-deps.jar!/SequencesExt.tla)
+Parsing file /tmp/tlc-10746296568148661923/FiniteSetsExt.tla (jar:file:/home/kmt/tools/tla/CommunityModules-deps.jar!/FiniteSetsExt.tla)
+Parsing file /tmp/tlc-10746296568148661923/BagsExt.tla (jar:file:/home/kmt/tools/tla/CommunityModules-deps.jar!/BagsExt.tla)
+Parsing file /tmp/tlc-10746296568148661923/TLC.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-10746296568148661923/Folds.tla (jar:file:/home/kmt/tools/tla/CommunityModules-deps.jar!/Folds.tla)
+Parsing file /tmp/tlc-10746296568148661923/Functions.tla (jar:file:/home/kmt/tools/tla/CommunityModules-deps.jar!/Functions.tla)
+Parsing file /tmp/tlc-10746296568148661923/TLCExt.tla (jar:file:/home/kmt/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Bags
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Folds
+Semantic processing of module Functions
+Semantic processing of module FiniteSetsExt
+Semantic processing of module TLC
+Semantic processing of module SequencesExt
+Semantic processing of module BagsExt
+Semantic processing of module etcdraft
+Semantic processing of module MCetcdraft
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module MCheirWitness
+Linting of module Folds
+Linting of module Functions
+Linting of module FiniteSetsExt
+Linting of module SequencesExt
+Linting of module BagsExt
+Linting of module etcdraft
+Linting of module MCetcdraft
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module MCheirWitness
+Starting... (2026-12-03 14:20:44)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 14:20:44.
+Warning: The variable pendingMessages was changed while it is specified as UNCHANGED at
+line 90, col 28 to line 90, col 42 of module etcdraft
+(Use the -nowarning option to disable this warning.)
+Warning: The variable pendingMessages was changed while it is specified as UNCHANGED at
+line 90, col 28 to line 90, col 42 of module etcdraft
+Warning: The variable messages was changed while it is specified as UNCHANGED at
+line 90, col 18 to line 90, col 25 of module etcdraft
+Warning: The variable durableState was changed while it is specified as UNCHANGED at
+line 706, col 68 to line 706, col 79 of module etcdraft
+Warning: The variable heir was changed while it is specified as UNCHANGED at
+line 166, col 15 to line 166, col 18 of module etcdraft
+Warning: The variable state was changed while it is specified as UNCHANGED at
+line 108, col 30 to line 108, col 34 of module etcdraft
+Warning: The variable ackedHeir was changed while it is specified as UNCHANGED at
+line 166, col 41 to line 166, col 49 of module etcdraft
+Error: Invariant WitnessIncomplete is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 0
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 2: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 1
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 3: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s3,
+    msource |-> s1,
+    mtype |-> "AppendEntriesRequest",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mprevLogIndex |-> 4,
+    mprevLogTerm |-> 2,
+    mentries |-> <<[value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"]>>,
+    mcommitIndex |-> 4,
+    mheir |-> 0,
+    mheirSeq |-> 0 ] :>
+      1 )
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 2
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 4: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 3
+/\ messages = ( [ mdest |-> s3,
+    msource |-> s1,
+    mtype |-> "AppendEntriesRequest",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mprevLogIndex |-> 4,
+    mprevLogTerm |-> 2,
+    mentries |-> <<[value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"]>>,
+    mcommitIndex |-> 4,
+    mheir |-> 0,
+    mheirSeq |-> 0 ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 5: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 4
+/\ messages = ( [ mdest |-> s3,
+    msource |-> s1,
+    mtype |-> "AppendEntriesRequest",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mprevLogIndex |-> 4,
+    mprevLogTerm |-> 2,
+    mentries |-> <<[value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"]>>,
+    mcommitIndex |-> 4,
+    mheir |-> 0,
+    mheirSeq |-> 0 ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 6: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s1,
+    msource |-> s3,
+    mtype |-> "AppendEntriesResponse",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mheir |-> 0,
+    mheirSeq |-> 0,
+    msuccess |-> TRUE,
+    mmatchIndex |-> 5,
+    mheirTerm |-> 2 ] :>
+      1 )
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 5
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 7: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 6
+/\ messages = ( [ mdest |-> s1,
+    msource |-> s3,
+    mtype |-> "AppendEntriesResponse",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mheir |-> 0,
+    mheirSeq |-> 0,
+    msuccess |-> TRUE,
+    mmatchIndex |-> 5,
+    mheirTerm |-> 2 ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 8: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 7
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 9: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 8
+/\ messages = <<>>
+/\ heir = (s1 :> s2 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 10: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s3,
+    msource |-> s1,
+    mtype |-> "AppendEntriesRequest",
+    mterm |-> 2,
+    msubtype |-> "heartbeat",
+    mprevLogIndex |-> 0,
+    mprevLogTerm |-> 0,
+    mentries |-> <<>>,
+    mcommitIndex |-> 4,
+    mheir |-> s2,
+    mheirSeq |-> 1 ] :>
+      1 )
+/\ heirSeq = (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 9
+/\ messages = <<>>
+/\ heir = (s1 :> s2 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 11: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 10
+/\ messages = ( [ mdest |-> s3,
+    msource |-> s1,
+    mtype |-> "AppendEntriesRequest",
+    mterm |-> 2,
+    msubtype |-> "heartbeat",
+    mprevLogIndex |-> 0,
+    mprevLogTerm |-> 0,
+    mentries |-> <<>>,
+    mcommitIndex |-> 4,
+    mheir |-> s2,
+    mheirSeq |-> 1 ] :>
+      1 )
+/\ heir = (s1 :> s2 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> 0, seq |-> 0] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 12: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s1,
+    msource |-> s3,
+    mtype |-> "AppendEntriesResponse",
+    mterm |-> 2,
+    msubtype |-> "heartbeat",
+    mheir |-> s2,
+    mheirSeq |-> 1,
+    msuccess |-> TRUE,
+    mmatchIndex |-> 0,
+    mheirTerm |-> 2 ] :>
+      1 )
+/\ heirSeq = (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 11
+/\ messages = <<>>
+/\ heir = (s1 :> s2 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 13: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 12
+/\ messages = ( [ mdest |-> s1,
+    msource |-> s3,
+    mtype |-> "AppendEntriesResponse",
+    mterm |-> 2,
+    msubtype |-> "heartbeat",
+    mheir |-> s2,
+    mheirSeq |-> 1,
+    msuccess |-> TRUE,
+    mmatchIndex |-> 0,
+    mheirTerm |-> 2 ] :>
+      1 )
+/\ heir = (s1 :> s2 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 14: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 1 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 13
+/\ messages = <<>>
+/\ heir = (s1 :> s2 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 15: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 14
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 16: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s1,
+    msource |-> s1,
+    mtype |-> "AppendEntriesResponse",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mheir |-> 0,
+    mheirSeq |-> -1,
+    msuccess |-> TRUE,
+    mmatchIndex |-> 5,
+    mheirTerm |-> 0 ] :>
+      1 )
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 15
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 17: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 4 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 16
+/\ messages = ( [ mdest |-> s1,
+    msource |-> s1,
+    mtype |-> "AppendEntriesResponse",
+    mterm |-> 2,
+    msubtype |-> "app",
+    mheir |-> 0,
+    mheirSeq |-> -1,
+    msuccess |-> TRUE,
+    mmatchIndex |-> 5,
+    mheirTerm |-> 0 ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 18: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 5 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 17
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 19: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 5 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 18
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 20: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Leader" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 5 @@ s2 :> 4 @@ s3 :> 5) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 19
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {s1, s2, s3} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 21: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Follower" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s1 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 20
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 2 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 22: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 21
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 23: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s2,
+    msource |-> s2,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 )
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 22
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 24: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s2,
+    msource |-> s2,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 @@
+  [ mdest |-> s3,
+    msource |-> s2,
+    mtype |-> "RequestVoteRequest",
+    mterm |-> 3,
+    mlastLogTerm |-> 2,
+    mlastLogIndex |-> 4 ] :>
+      1 )
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 23
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 25: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s1)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 24
+/\ messages = ( [ mdest |-> s2,
+    msource |-> s2,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 @@
+  [ mdest |-> s3,
+    msource |-> s2,
+    mtype |-> "RequestVoteRequest",
+    mterm |-> 3,
+    mlastLogTerm |-> 2,
+    mlastLogIndex |-> 4 ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 2)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 26: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> 0)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 25
+/\ messages = ( [ mdest |-> s2,
+    msource |-> s2,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 @@
+  [ mdest |-> s3,
+    msource |-> s2,
+    mtype |-> "RequestVoteRequest",
+    mterm |-> 3,
+    mlastLogTerm |-> 2,
+    mlastLogIndex |-> 4 ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 3)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 27: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = ( [ mdest |-> s2,
+    msource |-> s3,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 )
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 26
+/\ messages = ( [ mdest |-> s2,
+    msource |-> s2,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 3)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 28: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 27
+/\ messages = ( [ mdest |-> s2,
+    msource |-> s2,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 @@
+  [ mdest |-> s2,
+    msource |-> s3,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 3)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 29: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {s2} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 28
+/\ messages = ( [ mdest |-> s2,
+    msource |-> s3,
+    mtype |-> "RequestVoteResponse",
+    mterm |-> 3,
+    mvoteGranted |-> TRUE ] :>
+      1 )
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 3)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {s2} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 30: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {s2, s3} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Candidate" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 29
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 3)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {s2, s3} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+State 31: <WitnessNext line 172, col 5 to line 175, col 23 of module MCheirWitness>
+/\ pendingMessages = <<>>
+/\ heirSeq = (s1 :> 2 @@ s2 :> 0 @@ s3 :> 0)
+/\ ackedHeir = ( s1 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> 0] @@
+        s3 :> [heir |-> 0, seq |-> 0] ) @@
+  s2 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) @@
+  s3 :>
+      ( s1 :> [heir |-> 0, seq |-> -1] @@
+        s2 :> [heir |-> 0, seq |-> -1] @@
+        s3 :> [heir |-> 0, seq |-> -1] ) )
+/\ reconfigCount = 0
+/\ votesResponded = (s1 :> {} @@ s2 :> {s2, s3} @@ s3 :> {})
+/\ state = (s1 :> "Follower" @@ s2 :> "Leader" @@ s3 :> "Follower")
+/\ config = ( s1 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s2 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] @@
+  s3 :> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] )
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 4 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ votedFor = (s1 :> s1 @@ s2 :> s2 @@ s3 :> s2)
+/\ durableState = ( s1 :>
+      [ log |-> 5,
+        currentTerm |-> 2,
+        votedFor |-> s1,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s2 :>
+      [ log |-> 4,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] @@
+  s3 :>
+      [ log |-> 5,
+        currentTerm |-> 3,
+        votedFor |-> s2,
+        commitIndex |-> 4,
+        config |-> [learners |-> {}, jointConfig |-> <<{s1, s2, s3}, {}>>] ] )
+/\ commitIndex = (s1 :> 4 @@ s2 :> 4 @@ s3 :> 4)
+/\ step = 30
+/\ messages = <<>>
+/\ heir = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ knownHeir = ( s1 :> [term |-> 0, heir |-> 0, seq |-> 0] @@
+  s2 :> [term |-> 2, heir |-> 0, seq |-> 0] @@
+  s3 :> [term |-> 2, heir |-> s2, seq |-> 1] )
+/\ currentTerm = (s1 :> 2 @@ s2 :> 3 @@ s3 :> 3)
+/\ log = ( s1 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s2 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> @@
+  s3 :>
+      << [ value |-> [newconf |-> {s1}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [ value |-> [newconf |-> {s1, s2, s3}, learners |-> {}],
+           term |-> 1,
+           type |-> "ConfigEntry" ],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"],
+         [value |-> [val |-> 0], term |-> 2, type |-> "ValueEntry"] >> )
+/\ votesGranted = (s1 :> {} @@ s2 :> {s2, s3} @@ s3 :> {})
+/\ pendingConfChangeIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+
+42 states generated, 33 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 31.
+Finished in 01s at (2026-12-03 14:20:45)
+Trace exploration spec path: ./MCheirWitness_TTrace_1796287843.tla

@@ -1,0 +1,11 @@
+host kennethtest start 2026-12-03T14:20:33+05:30 heap 32g workers 10 cap 57600s
+raft_fork 6b51f76 dirty=2
+witness_naive5_naive         VIOLATION: Error: Invariant NoCommittedLossInv is violated. | 62 states generated, 49 distinct states found, 0 states left on queue. | The depth of the complete state graph search is 45.
+witness_naive5_doc           VIOLATION: Error: Invariant WitnessIncomplete is violated. | 72 states generated, 49 distinct states found, 0 states left on queue. | The depth of the complete state graph search is 45.
+witness_naive5_strict        VIOLATION: Error: Invariant WitnessIncomplete is violated. | 72 states generated, 49 distinct states found, 0 states left on queue. | The depth of the complete state graph search is 45.
+witness_gap3_naive           VIOLATION: Error: Invariant NoCommittedLossInv is violated. | 36 states generated, 33 distinct states found, 0 states left on queue. | The depth of the complete state graph search is 31.
+witness_gap3_doc             VIOLATION: Error: Invariant NoCommittedLossInv is violated. | 36 states generated, 33 distinct states found, 0 states left on queue. | The depth of the complete state graph search is 31.
+witness_gap3_strict          VIOLATION: Error: Invariant WitnessIncomplete is violated. | 42 states generated, 33 distinct states found, 0 states left on queue. | The depth of the complete state graph search is 31.
+bfs_mid_strict               NOT FINISHED (cap or killed) | 3,370,133,566 states generated (3,477,071 s/min), 381,500,005 distinct states found (305,795 ds/min), 86,301,980 states left on queue. | 
+bfs_mid_doc                  VIOLATION: Error: Invariant NoCommittedLossInv is violated. | 225279719 states generated, 31484657 distinct states found, 8388285 states left on queue. | The depth of the complete state graph search is 29.
+end 2026-12-04T07:17:44+05:30
