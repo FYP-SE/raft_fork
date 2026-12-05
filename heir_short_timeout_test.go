@@ -82,6 +82,7 @@ func TestHeirTimeout_Validation(t *testing.T) {
 	cfg.HeirElection = false
 	cfg.HeirLogPriority = false  // explicit, regardless of RAFT_HEIRRAFT_FORCE_ON
 	cfg.GracefulHandover = false // (heir_conformance_test.go)
+	cfg.HeirISR = false          // O7: requires HeirElection; off under RAFT_HEIRRAFT_ISR_FORCE_ON too
 	cfg.StabilityScorer = nil
 	if err := cfg.validate(); err != nil {
 		t.Fatalf("HeirElection off, ET=2: validate(): %v", err)

@@ -564,8 +564,12 @@ type Message struct {
 	// default) on all messages when HeirElection/HeirLogPriority are off, so
 	// wire format is byte-identical to stock in that mode. Field numbers 15/16
 	// (not 14) because 14 is already taken by responses above.
-	Stability     *uint32 `protobuf:"varint,15,opt,name=stability" json:"stability,omitempty"`
-	Heir          *uint64 `protobuf:"varint,16,opt,name=heir" json:"heir,omitempty"`
+	Stability *uint32 `protobuf:"varint,15,opt,name=stability" json:"stability,omitempty"`
+	Heir      *uint64 `protobuf:"varint,16,opt,name=heir" json:"heir,omitempty"`
+	// O7 heirraft-isr: leader heir announcement sequence; set only when HeirISR on and seq>0
+	HeirSeq *uint64 `protobuf:"varint,17,opt,name=heir_seq,json=heirSeq" json:"heir_seq,omitempty"`
+	// O7: follower's current-term heir belief seq echoed on MsgAppResp; set only when HeirISR on and seq>0
+	BeliefSeq     *uint64 `protobuf:"varint,18,opt,name=belief_seq,json=beliefSeq" json:"belief_seq,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -708,6 +712,20 @@ func (x *Message) GetStability() uint32 {
 func (x *Message) GetHeir() uint64 {
 	if x != nil && x.Heir != nil {
 		return *x.Heir
+	}
+	return 0
+}
+
+func (x *Message) GetHeirSeq() uint64 {
+	if x != nil && x.HeirSeq != nil {
+		return *x.HeirSeq
+	}
+	return 0
+}
+
+func (x *Message) GetBeliefSeq() uint64 {
+	if x != nil && x.BeliefSeq != nil {
+		return *x.BeliefSeq
 	}
 	return 0
 }
@@ -1092,7 +1110,7 @@ const file_raft_proto_rawDesc = "" +
 	"\x04term\x18\x03 \x01(\x04R\x04term\"T\n" +
 	"\bSnapshot\x12\x12\n" +
 	"\x04data\x18\x01 \x01(\fR\x04data\x124\n" +
-	"\bmetadata\x18\x02 \x01(\v2\x18.raftpb.SnapshotMetadataR\bmetadata\"\xd0\x03\n" +
+	"\bmetadata\x18\x02 \x01(\v2\x18.raftpb.SnapshotMetadataR\bmetadata\"\x8a\x04\n" +
 	"\aMessage\x12'\n" +
 	"\x04type\x18\x01 \x01(\x0e2\x13.raftpb.MessageTypeR\x04type\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\x04R\x02to\x12\x12\n" +
@@ -1112,7 +1130,10 @@ const file_raft_proto_rawDesc = "" +
 	"\acontext\x18\f \x01(\fR\acontext\x12-\n" +
 	"\tresponses\x18\x0e \x03(\v2\x0f.raftpb.MessageR\tresponses\x12\x1c\n" +
 	"\tstability\x18\x0f \x01(\rR\tstability\x12\x12\n" +
-	"\x04heir\x18\x10 \x01(\x04R\x04heir\"K\n" +
+	"\x04heir\x18\x10 \x01(\x04R\x04heir\x12\x19\n" +
+	"\bheir_seq\x18\x11 \x01(\x04R\aheirSeq\x12\x1d\n" +
+	"\n" +
+	"belief_seq\x18\x12 \x01(\x04R\tbeliefSeq\"K\n" +
 	"\tHardState\x12\x12\n" +
 	"\x04term\x18\x01 \x01(\x04R\x04term\x12\x12\n" +
 	"\x04vote\x18\x02 \x01(\x04R\x04vote\x12\x16\n" +

@@ -140,6 +140,17 @@ type Progress struct {
 	// HeirOutOfSyncTicks is how long, in ticks, the follower has been
 	// continuously out of sync (0 while in sync).
 	HeirOutOfSyncTicks int
+
+	// O7 heirraft-isr: leader-side soft state, reset with the rest of Progress
+	// on term change (so it starts as "no ack", the model's NoAck).
+	//
+	// HeirAcked is true once a successful MsgAppResp was received from this
+	// follower in the current term.
+	HeirAcked bool
+	// HeirAckSeq is the highest BeliefSeq (heir announcement seq, 0 if none)
+	// echoed on a successful MsgAppResp from this follower in the current
+	// term. Only meaningful when HeirAcked is true.
+	HeirAckSeq uint64
 }
 
 // ResetState moves the Progress into the specified State, resetting MsgAppFlowPaused,

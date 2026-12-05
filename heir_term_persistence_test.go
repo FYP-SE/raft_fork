@@ -86,6 +86,7 @@ func TestHeirPersistence_ClearedOnTermChange(t *testing.T) {
 // exact messages -- found 2026-09-28 with RAFT_HEIRRAFT_FORCE_ON).
 func TestHeirPersistence_LeaderStampsExplicitZero(t *testing.T) {
 	r := newPersistenceTestRaft(t, 1)
+	r.heirISR = false // stamp-only test on a bare follower; R5 (ISR) needs a real leader
 	if got := r.heirStamp(); got != nil {
 		t.Fatalf("heirStamp() = %v, want nil before any heir this term", got)
 	}
@@ -110,6 +111,7 @@ func TestHeirPersistence_DisabledStampIsNil(t *testing.T) {
 	cfg.HeirElection = false
 	cfg.HeirLogPriority = false
 	cfg.GracefulHandover = false
+	cfg.HeirISR = false // O7: requires HeirElection; off under RAFT_HEIRRAFT_ISR_FORCE_ON too
 	cfg.StabilityScorer = nil
 	r := newRaft(cfg)
 	if got := r.heirStamp(); got != nil {

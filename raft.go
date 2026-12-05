@@ -406,6 +406,38 @@ type Config struct {
 	// replaces a healthy heir (churn control, like HysteresisMargin for
 	// scores). Default: 2ms.
 	HeirRTTMargin time.Duration
+
+	// HeirISR (O7, experimental; off by default) turns on the "heir in the
+	// commit set" variant: a leader commit will need the announced heir's ack
+	// in addition to a strict quorum, and a voter will relax its vote rule for
+	// the heir it believes the current leader announced. The leader numbers
+	// its heir announcements (Message.HeirSeq) and followers echo the newest
+	// one they adopted this term on MsgAppResp (Message.BeliefSeq). A leader
+	// commit needs the current heir's ack (rule R2: the commit index never
+	// exceeds the heir's Match) and counts a follower toward the quorum only
+	// if its latest successful MsgAppResp this term echoed the current
+	// announcement seq (rule R3, a strict quorum; this also applies when no
+	// heir is announced). The relaxed vote rule (R4) is implemented for both
+	// MsgVote and MsgPreVote: a voter also grants the heir it believes the
+	// leader announced, even with a longer log of its own, when the
+	// candidate's last log term and the voter's last log term both equal the
+	// term of the adopted announcement (see isrHeirGrant). The belief is
+	// volatile: it is cleared on restart.
+	//
+	// Two further rules keep the heir set safe and live (leader side):
+	// R5, a heir is only set or replaced while the leader's commit index is
+	// an entry of its own term and the candidate's Match covers it
+	// (isrCanSetHeir; changeHeir enforces it for every caller and drops the
+	// heir instead of setting one that fails it); R6, a heir that has not
+	// acked an entry a strict majority acked, for HeirISRDropTicks
+	// consecutive heartbeat intervals, is dropped and must re-earn
+	// eligibility (maybeDropLaggingHeir).
+	// Requires HeirElection.
+	HeirISR bool
+	// HeirISRDropTicks (O7; only with HeirISR) is how many consecutive
+	// heartbeat intervals the heir may fail to ack an entry that a strict
+	// majority has acked before the leader drops it (rule R6). Default: 2.
+	HeirISRDropTicks int
 }
 
 func (c *Config) validate() error {
@@ -471,6 +503,10 @@ func (c *Config) validateHeirRaft() error {
 		return errors.New("HeirElection, HeirLogPriority, and GracefulHandover require a non-nil StabilityScorer")
 	}
 
+	if c.HeirISR && !c.HeirElection {
+		return errors.New("HeirISR requires HeirElection")
+	}
+
 	if c.FreshnessSlack == 0 {
 		c.FreshnessSlack = 1
 	} else if c.FreshnessSlack < FreshnessSlackStrict {
@@ -480,6 +516,11 @@ func (c *Config) validateHeirRaft() error {
 		c.HeirSyncGrace = c.ElectionTick
 	} else if c.HeirSyncGrace < 0 {
 		return errors.New("HeirSyncGrace must be >= 0")
+	}
+	if c.HeirISRDropTicks == 0 {
+		c.HeirISRDropTicks = 2
+	} else if c.HeirISRDropTicks < 0 {
+		return errors.New("HeirISRDropTicks must be >= 0")
 	}
 	if c.HysteresisMargin == 0 {
 		c.HysteresisMargin = 40
@@ -731,6 +772,38 @@ type raft struct {
 	// log lag at crash time. Dispatch ordering only -- commit rule, quorum
 	// semantics and acknowledgement handling are untouched.
 	heirLogPriority bool
+
+	// heirISR mirrors Config.HeirISR (O7).
+	heirISR bool
+	// heirSeq is leader-only soft state: it counts this term's heir
+	// announcement changes (bumped by changeHeir on set, change and drop).
+	// Cleared in (*raft).reset.
+	heirSeq uint64
+	// heirISRDropTicks mirrors Config.HeirISRDropTicks (rule R6).
+	heirISRDropTicks int
+	// heirBlockIdx and heirBlockTicks track rule R6's current lag episode:
+	// the first strict-majority-acked index the heir had not acked, and the
+	// heartbeat intervals the heir has failed to ack it since. Leader-only;
+	// cleared in (*raft).reset and whenever the heir changes.
+	// heirISRLagDrops counts R6 drops over this instance's lifetime: like
+	// heirChurn, monitoring-only and deliberately NOT reset.
+	heirBlockIdx    uint64
+	heirBlockTicks  int
+	heirISRLagDrops uint64
+	// heirISRBlockedIntervals counts heartbeat intervals in which the heir
+	// blocked commit (rule R6's blocked condition); lifetime, not reset.
+	heirISRBlockedIntervals uint64
+	// isrBelief is follower-side state: the newest heir announcement adopted
+	// (highest seq of the newest term seen). Deliberately NOT cleared in
+	// (*raft).reset, so it survives term changes; it is volatile, so a
+	// restart (newRaft) starts from zero.
+	isrBelief heirBelief
+}
+
+// heirBelief is a follower's record of the leader's latest heir announcement
+// (O7): the term it was made in, its sequence number and the announced heir.
+type heirBelief struct {
+	term, seq, heir uint64
 }
 
 func newRaft(c *Config) *raft {
@@ -763,6 +836,8 @@ func newRaft(c *Config) *raft {
 		traceLogger:                 c.TraceLogger,
 		stabilityScorer:             c.StabilityScorer,
 		heirElection:                c.HeirElection,
+		heirISR:                     c.HeirISR,
+		heirISRDropTicks:            c.HeirISRDropTicks,
 		heirLease:                   c.HeirLease && c.ReadOnlyOption != ReadOnlyLeaseBased,
 		freshnessSlack:              resolveFreshnessSlack(c.FreshnessSlack),
 		heirSyncGrace:               c.HeirSyncGrace,
@@ -817,7 +892,13 @@ func newRaft(c *Config) *raft {
 
 func (r *raft) hasLeader() bool { return r.lead != None }
 
-func (r *raft) softState() SoftState { return SoftState{Lead: r.lead, RaftState: r.state} }
+func (r *raft) softState() SoftState {
+	ss := SoftState{Lead: r.lead, RaftState: r.state}
+	if r.heirISR {
+		ss.Heir, ss.HeirSeq = r.heir, r.heirSeq
+	}
+	return ss
+}
 
 func (r *raft) hardState() *pb.HardState {
 	return &pb.HardState{
@@ -974,6 +1055,7 @@ func (r *raft) maybeSendAppend(to uint64, sendIfEmpty bool) bool {
 		Entries: ents,
 		Commit:  new(r.raftLog.committed),
 		Heir:    r.heirStamp(),
+		HeirSeq: r.heirSeqStamp(),
 	})
 	pr.SentEntries(len(ents), uint64(payloadsSize(ents)))
 	pr.SentCommit(r.raftLog.committed)
@@ -1025,6 +1107,7 @@ func (r *raft) sendHeartbeat(to uint64, ctx []byte) {
 		Commit:  new(commit),
 		Context: ctx,
 		Heir:    r.heirStamp(),
+		HeirSeq: r.heirSeqStamp(),
 	})
 	pr.SentCommit(commit)
 }
@@ -1108,7 +1191,7 @@ func (r *raft) appliedSnap(snap *pb.Snapshot) {
 func (r *raft) maybeCommit() bool {
 	defer traceCommit(r)
 
-	return r.raftLog.maybeCommit(entryID{term: r.Term, index: r.trk.Committed()})
+	return r.raftLog.maybeCommit(entryID{term: r.Term, index: r.committedIndex()})
 }
 
 func (r *raft) reset(term uint64) {
@@ -1125,6 +1208,8 @@ func (r *raft) reset(term uint64) {
 	// below, so the new term's timeout never uses the old term's heir
 	// (DESIGN_UPDATE.md D4 follow-up, 2026-09-28).
 	r.heir = None
+	r.heirSeq = 0 // isrBelief is deliberately kept (see its doc comment)
+	r.heirBlockIdx, r.heirBlockTicks = 0, 0
 	r.heirTenure = 0
 	r.heirAnnounced = false
 	r.knownHeir = None
@@ -1238,6 +1323,7 @@ func (r *raft) tickHeartbeat() {
 	// first attempt at this fix moved the whole heartbeat block up and
 	// broke that invariant, caught by testdata/checkquorum.txt).
 	if r.state == StateLeader && r.heartbeatElapsed >= r.heartbeatTimeout {
+		r.maybeDropLaggingHeir()
 		r.selectHeir()
 		r.maybeGracefulHandover()
 	}
@@ -1611,7 +1697,12 @@ func (r *raft) Step(m *pb.Message) error {
 		// ...and we believe the candidate is up to date.
 		lastID := r.raftLog.lastEntryID()
 		candLastID := entryID{term: m.GetLogTerm(), index: m.GetIndex()}
-		if canVote && r.raftLog.isUpToDate(candLastID) {
+		upToDate := r.raftLog.isUpToDate(candLastID)
+		relaxed := false
+		if canVote && !upToDate {
+			relaxed = r.isrHeirGrant(m, candLastID)
+		}
+		if canVote && (upToDate || relaxed) {
 			// Note: it turns out that that learners must be allowed to cast votes.
 			// This seems counter- intuitive but is necessary in the situation in which
 			// a learner has been promoted (i.e. is now a voter) but has not learned
@@ -1630,8 +1721,13 @@ func (r *raft) Step(m *pb.Message) error {
 			// it won't win the election, at least in the absence of the bug discussed
 			// in:
 			// https://github.com/etcd-io/etcd/issues/7625#issuecomment-488798263.
-			r.logger.Infof("%x [logterm: %d, index: %d, vote: %x] cast %s for %x [logterm: %d, index: %d] at term %d",
-				r.id, lastID.term, lastID.index, r.Vote, m.GetType(), m.GetFrom(), candLastID.term, candLastID.index, r.Term)
+			if relaxed {
+				r.logger.Infof("%x [logterm: %d, index: %d, vote: %x] cast %s for %x [logterm: %d, index: %d] at term %d via heir-isr relaxed check",
+					r.id, lastID.term, lastID.index, r.Vote, m.GetType(), m.GetFrom(), candLastID.term, candLastID.index, r.Term)
+			} else {
+				r.logger.Infof("%x [logterm: %d, index: %d, vote: %x] cast %s for %x [logterm: %d, index: %d] at term %d",
+					r.id, lastID.term, lastID.index, r.Vote, m.GetType(), m.GetFrom(), candLastID.term, candLastID.index, r.Term)
+			}
 			// When responding to Msg{Pre,}Vote messages we include the term
 			// from the message, not the local term. To see why, consider the
 			// case where a single node was previously partitioned away and
@@ -1921,6 +2017,17 @@ func stepLeader(r *raft, m *pb.Message) error {
 			// equals pr.Match we know we don't m.Index+1 in our log, so moving
 			// back to replicating state is not useful; besides pr.PendingSnapshot
 			// would prevent it.
+			// O7 heirraft-isr: record the heir announcement seq this
+			// follower echoed, before any commit attempt below. Monotone: a
+			// delayed response never lowers it.
+			ackChanged := false
+			if r.heirISR {
+				if s := m.GetBeliefSeq(); !pr.HeirAcked || s > pr.HeirAckSeq {
+					pr.HeirAcked = true
+					pr.HeirAckSeq = max(pr.HeirAckSeq, s)
+					ackChanged = true
+				}
+			}
 			if pr.MaybeUpdate(m.GetIndex()) || (pr.Match == m.GetIndex() && pr.State == tracker.StateProbe) {
 				switch {
 				case pr.State == tracker.StateProbe:
@@ -1971,6 +2078,12 @@ func stepLeader(r *raft, m *pb.Message) error {
 					r.logger.Infof("%x sent MsgTimeoutNow to %x after received MsgAppResp", r.id, m.GetFrom())
 					r.sendTimeoutNow(m.GetFrom())
 				}
+			} else if ackChanged && r.maybeCommit() {
+				// O7 heirraft-isr: only the echoed announcement seq changed
+				// (Match did not move), which can still complete a strict
+				// quorum. Same follow-up as the commit branch above.
+				releasePendingReadIndexMessages(r)
+				r.bcastAppend()
 			}
 		}
 	case pb.MsgHeartbeatResp:
@@ -1996,6 +2109,11 @@ func stepLeader(r *raft, m *pb.Message) error {
 		// `pr.Paused()` is always true for StateSnapshot, so sendAppend is a
 		// no-op.
 		if pr.Match < r.raftLog.lastIndex() || pr.State == tracker.StateProbe {
+			r.sendAppend(m.GetFrom())
+		} else if r.heirISR && (!pr.HeirAcked || pr.HeirAckSeq != r.heirSeq) {
+			// O7 heirraft-isr: this follower has not echoed the current heir
+			// announcement seq (the announcement or its echo may have been
+			// lost); resend via an empty MsgApp, once per heartbeat round.
 			r.sendAppend(m.GetFrom())
 		}
 
@@ -2235,6 +2353,26 @@ func (r *raft) heirStamp() *uint64 {
 	return new(r.heir)
 }
 
+// heirSeqStamp returns the leader's heir announcement sequence for an
+// outgoing MsgHeartbeat/MsgApp (O7), or nil with HeirISR off or before the
+// first announcement change of this term, keeping messages stock-identical.
+func (r *raft) heirSeqStamp() *uint64 {
+	if !r.heirISR || r.heirSeq == 0 {
+		return nil
+	}
+	return new(r.heirSeq)
+}
+
+// beliefSeqStamp returns the follower's current-term heir belief seq to echo
+// on a MsgAppResp (O7), or nil with HeirISR off, no belief for the current
+// term, or seq 0.
+func (r *raft) beliefSeqStamp() *uint64 {
+	if !r.heirISR || r.isrBelief.term != r.Term || r.isrBelief.seq == 0 {
+		return nil
+	}
+	return new(r.isrBelief.seq)
+}
+
 // selectHeir runs the leader-side heir-selection algorithm once per
 // heartbeat interval (DESIGN.md §2.3, revised by DESIGN_UPDATE.md D5/D6):
 //
@@ -2310,7 +2448,10 @@ func (r *raft) selectHeir() {
 		return
 	}
 	if !keep {
-		if found {
+		// R5: with HeirISR on, a candidate that fails isrCanSetHeir is not
+		// set (changeHeir would drop it anyway; this keeps the normal path
+		// off the warning).
+		if found && r.isrCanSetHeir(bestID) {
 			r.changeHeir(bestID)
 		} else {
 			r.changeHeir(None)
@@ -2322,7 +2463,8 @@ func (r *raft) selectHeir() {
 	}
 	// A challenger outscores the kept heir. As in v1, tenure only
 	// accumulates in rounds where a challenger exists.
-	if int(bestScore) >= int(curPr.StabilityScore)+int(r.hysteresisMargin) && r.heirTenure >= r.minHeirTenure {
+	if int(bestScore) >= int(curPr.StabilityScore)+int(r.hysteresisMargin) && r.heirTenure >= r.minHeirTenure &&
+		r.isrCanSetHeir(bestID) {
 		r.changeHeir(bestID)
 		return
 	}
@@ -2410,7 +2552,19 @@ func resolveFreshnessSlack(v int) uint64 {
 // (DESIGN.md §2.3: churn is a first-class metric of the mechanism's own
 // instability, so going from "no heir" to a first heir doesn't count, but
 // losing or replacing one does).
+//
+// With HeirISR on (rule R5), a heir that fails isrCanSetHeir is never set:
+// the call behaves as changeHeir(None) instead, whoever the caller is.
 func (r *raft) changeHeir(id uint64) {
+	if r.heirISR && id != None && !r.isrCanSetHeir(id) {
+		var match uint64
+		if pr := r.trk.Progress[id]; pr != nil {
+			match = pr.Match
+		}
+		r.logger.Warningf("%x heir-isr: refusing heir %x (match %d, committed %d, own-term commit %v); dropping heir instead",
+			r.id, id, match, r.raftLog.committed, r.isrCommitIsOwnTerm())
+		id = None
+	}
 	if r.heir == id {
 		return
 	}
@@ -2421,9 +2575,19 @@ func (r *raft) changeHeir(id uint64) {
 		r.logger.Infof("%x heir set to %x", r.id, id)
 	}
 	r.heir = id
+	if r.heirISR {
+		r.heirSeq++
+	}
+	r.heirBlockIdx, r.heirBlockTicks = 0, 0
 	r.heirTenure = 0
 	if id != None {
 		r.heirAnnounced = true
+	}
+	if r.heirISR && r.state == StateLeader {
+		// Announce now (empty MsgApp to caught-up followers) so they echo
+		// the new seq without waiting for a proposal; the strict commit
+		// rule would otherwise stall an idle leader.
+		r.bcastAppend()
 	}
 }
 
@@ -2494,6 +2658,20 @@ func (r *raft) recordHeir(m *pb.Message) {
 	r.knownHeir = m.GetHeir()
 }
 
+// adoptHeirBelief records the leader's heir announcement from an incoming
+// MsgApp/MsgHeartbeat (O7) if it is newer than the current belief: a newer
+// term, or the same term with a higher sequence. Messages of other terms are
+// ignored. It runs before any log check, so a rejected MsgApp still adopts.
+func (r *raft) adoptHeirBelief(m *pb.Message) {
+	if !r.heirISR || m.GetTerm() != r.Term {
+		return
+	}
+	b := r.isrBelief
+	if b.term < m.GetTerm() || (b.term == m.GetTerm() && m.GetHeirSeq() > b.seq) {
+		r.isrBelief = heirBelief{term: m.GetTerm(), seq: m.GetHeirSeq(), heir: m.GetHeir()}
+	}
+}
+
 // currentHeir returns the follower's belief about the heir for this term,
 // or None if none is known (DESIGN_UPDATE.md D4: no tick-based expiry).
 func (r *raft) currentHeir() uint64 {
@@ -2501,6 +2679,7 @@ func (r *raft) currentHeir() uint64 {
 }
 
 func (r *raft) handleAppendEntries(m *pb.Message) {
+	r.adoptHeirBelief(m)
 	r.recordHeir(m)
 
 	// TODO(pav-kv): construct logSlice up the stack next to receiving the
@@ -2508,11 +2687,11 @@ func (r *raft) handleAppendEntries(m *pb.Message) {
 	a := logSliceFromMsgApp(m)
 
 	if a.prev.index < r.raftLog.committed {
-		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(r.raftLog.committed), Stability: r.stabilityStamp()})
+		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(r.raftLog.committed), Stability: r.stabilityStamp(), BeliefSeq: r.beliefSeqStamp()})
 		return
 	}
 	if mlastIndex, ok := r.raftLog.maybeAppend(a, m.GetCommit()); ok {
-		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(mlastIndex), Stability: r.stabilityStamp()})
+		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(mlastIndex), Stability: r.stabilityStamp(), BeliefSeq: r.beliefSeqStamp()})
 		return
 	}
 	r.logger.Debugf("%x [logterm: %d, index: %d] rejected MsgApp [logterm: %d, index: %d] from %x",
@@ -2544,10 +2723,12 @@ func (r *raft) handleAppendEntries(m *pb.Message) {
 		RejectHint: new(hintIndex),
 		LogTerm:    new(hintTerm),
 		Stability:  r.stabilityStamp(),
+		BeliefSeq:  r.beliefSeqStamp(),
 	})
 }
 
 func (r *raft) handleHeartbeat(m *pb.Message) {
+	r.adoptHeirBelief(m)
 	r.recordHeir(m)
 	r.raftLog.commitTo(m.GetCommit())
 	r.send(&pb.Message{To: m.From, Type: pb.MsgHeartbeatResp.Enum(), Context: m.GetContext(), Stability: r.stabilityStamp()})
@@ -2562,11 +2743,11 @@ func (r *raft) handleSnapshot(m *pb.Message) {
 	if r.restore(s) {
 		r.logger.Infof("%x [commit: %d] restored snapshot [index: %d, term: %d]",
 			r.id, r.raftLog.committed, sindex, sterm)
-		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(r.raftLog.lastIndex())})
+		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(r.raftLog.lastIndex()), BeliefSeq: r.beliefSeqStamp()})
 	} else {
 		r.logger.Infof("%x [commit: %d] ignored snapshot [index: %d, term: %d]",
 			r.id, r.raftLog.committed, sindex, sterm)
-		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(r.raftLog.committed)})
+		r.send(&pb.Message{To: m.From, Type: pb.MsgAppResp.Enum(), Index: new(r.raftLog.committed), BeliefSeq: r.beliefSeqStamp()})
 	}
 }
 

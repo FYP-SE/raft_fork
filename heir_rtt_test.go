@@ -29,6 +29,7 @@ func newRTTHeirTestRaft(t *testing.T, rtts fakeRTT, extraVoters ...uint64) *raft
 	r := newRaft(cfg)
 	r.becomeCandidate()
 	r.becomeLeader()
+	commitOwnTermEntryIfISR(t, r)
 	r.leaderTicks = 1000
 	return r
 }
@@ -37,6 +38,7 @@ func TestHeirRTT_ConfigRequiresHeirElectionAndProvider(t *testing.T) {
 	cfg := newTestConfig(1, 10, 1, newTestMemoryStorage(withPeers(1, 2, 3)))
 	cfg.StabilityScorer = stability.ConstScorer(0)
 	cfg.HeirElection = false // explicit: newTestConfig turns it on under RAFT_HEIRRAFT_FORCE_ON
+	cfg.HeirISR = false      // O7: requires HeirElection; off under RAFT_HEIRRAFT_ISR_FORCE_ON too
 	cfg.HeirRTTRank = true
 	cfg.PeerRTT = fakeRTT{}
 	if err := cfg.validate(); err == nil {

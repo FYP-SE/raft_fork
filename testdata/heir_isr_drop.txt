@@ -1,0 +1,482 @@
+# O7 heirraft-isr, plan step 5 -- rule R6, heir drop on ack lag. With
+# heir-isr-drop-ticks=2 the leader drops its heir once the heir has not acked
+# an entry that a strict majority acked for 2 consecutive heartbeat intervals
+# (after the interval that first saw the block). Node 3 (highest score) is
+# the heir; it is then cut off (its messages are dropped) while a proposal is
+# acked by node 2. The commit rule R2 stalls the entry on the heir's ack, the
+# third heartbeat interval drops the heir (heirseq bump, churn), node 2 (the
+# only other eligible follower) is picked in the same interval, and the entry
+# commits once node 2 echoes the new announcement. Node 3 then rejoins.
+
+log-level error
+----
+ok
+
+add-nodes 1 voters=(1,2,3) index=2 heir-election=true heir-isr=true heir-isr-drop-ticks=2 stability-score=50
+----
+ok
+
+add-nodes 1 voters=(1,2,3) index=2 heir-election=true heir-isr=true heir-isr-drop-ticks=2 stability-score=100
+----
+ok
+
+add-nodes 1 voters=(1,2,3) index=2 heir-election=true heir-isr=true heir-isr-drop-ticks=2 stability-score=255
+----
+ok
+
+campaign 1
+----
+ok
+
+stabilize
+----
+> 1 handling Ready
+  Ready MustSync=true:
+  Lead:0 State:StateCandidate
+  HardState Term:1 Vote:1 Commit:2
+  Messages:
+  1->2 MsgVote Term:1 Log:1/2
+  1->3 MsgVote Term:1 Log:1/2
+> 2 receiving messages
+  1->2 MsgVote Term:1 Log:1/2
+> 3 receiving messages
+  1->3 MsgVote Term:1 Log:1/2
+> 2 handling Ready
+  Ready MustSync=true:
+  HardState Term:1 Vote:1 Commit:2
+  Messages:
+  2->1 MsgVoteResp Term:1 Log:0/0
+> 3 handling Ready
+  Ready MustSync=true:
+  HardState Term:1 Vote:1 Commit:2
+  Messages:
+  3->1 MsgVoteResp Term:1 Log:0/0
+> 1 receiving messages
+  2->1 MsgVoteResp Term:1 Log:0/0
+  3->1 MsgVoteResp Term:1 Log:0/0
+> 1 handling Ready
+  Ready MustSync=true:
+  Lead:1 State:StateLeader
+  Entries:
+  1/3 EntryNormal ""
+  Messages:
+  1->2 MsgApp Term:1 Log:1/2 Commit:2 Entries:[1/3 EntryNormal ""]
+  1->3 MsgApp Term:1 Log:1/2 Commit:2 Entries:[1/3 EntryNormal ""]
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/2 Commit:2 Entries:[1/3 EntryNormal ""]
+> 3 receiving messages
+  1->3 MsgApp Term:1 Log:1/2 Commit:2 Entries:[1/3 EntryNormal ""]
+> 2 handling Ready
+  Ready MustSync=true:
+  Lead:1 State:StateFollower
+  Entries:
+  1/3 EntryNormal ""
+  Messages:
+  2->1 MsgAppResp Term:1 Log:0/3
+> 3 handling Ready
+  Ready MustSync=true:
+  Lead:1 State:StateFollower
+  Entries:
+  1/3 EntryNormal ""
+  Messages:
+  3->1 MsgAppResp Term:1 Log:0/3
+> 1 receiving messages
+  2->1 MsgAppResp Term:1 Log:0/3
+  3->1 MsgAppResp Term:1 Log:0/3
+> 1 handling Ready
+  Ready MustSync=false:
+  HardState Term:1 Vote:1 Commit:3
+  CommittedEntries:
+  1/3 EntryNormal ""
+  Messages:
+  1->2 MsgApp Term:1 Log:1/3 Commit:3
+  1->3 MsgApp Term:1 Log:1/3 Commit:3
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/3 Commit:3
+> 3 receiving messages
+  1->3 MsgApp Term:1 Log:1/3 Commit:3
+> 2 handling Ready
+  Ready MustSync=false:
+  HardState Term:1 Vote:1 Commit:3
+  CommittedEntries:
+  1/3 EntryNormal ""
+  Messages:
+  2->1 MsgAppResp Term:1 Log:0/3
+> 3 handling Ready
+  Ready MustSync=false:
+  HardState Term:1 Vote:1 Commit:3
+  CommittedEntries:
+  1/3 EntryNormal ""
+  Messages:
+  3->1 MsgAppResp Term:1 Log:0/3
+> 1 receiving messages
+  2->1 MsgAppResp Term:1 Log:0/3
+  3->1 MsgAppResp Term:1 Log:0/3
+
+tick-heartbeat 1
+----
+ok
+
+stabilize
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3
+> 2 receiving messages
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3
+> 3 receiving messages
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+> 3 handling Ready
+  Ready MustSync=false:
+  Messages:
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+
+tick-heartbeat 1
+----
+ok
+
+stabilize
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3
+> 2 receiving messages
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3
+> 3 receiving messages
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+> 3 handling Ready
+  Ready MustSync=false:
+  Messages:
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+
+tick-heartbeat 1
+----
+ok
+
+stabilize
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Lead:1 State:StateLeader Heir:3 HeirSeq:1
+  Messages:
+  1->2 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+  1->3 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 3 receiving messages
+  1->3 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  2->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+> 3 handling Ready
+  Ready MustSync=false:
+  Messages:
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+  3->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  2->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+  3->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->2 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+  1->3 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+> 3 receiving messages
+  1->3 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+> 3 handling Ready
+  Ready MustSync=false:
+  Messages:
+  3->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+> 1 receiving messages
+  2->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+  3->1 MsgAppResp Term:1 Log:0/3 BeliefSeq:1
+
+status 1
+----
+1: StateReplicate match=3 next=4
+2: StateReplicate match=3 next=4 score=100
+3: StateReplicate match=3 next=4 score=255
+heir=3 churn=0
+heirseq=1 belief=0/0/0
+
+# Heir is node 3 (heirseq=1), everyone at match=3.
+propose 1 foo
+----
+ok
+
+process-ready 1
+----
+Ready MustSync=true:
+Entries:
+1/4 EntryNormal "foo"
+Messages:
+1->2 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1 Entries:[1/4 EntryNormal "foo"]
+1->3 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1 Entries:[1/4 EntryNormal "foo"]
+
+# Node 3 is cut off from now on: everything addressed to it is dropped. Node 2
+# acks "foo" (BeliefSeq:1) but the heir's ack is missing, so the commit stays
+# at 3 (rule R2) although leader + node 2 are a majority.
+stabilize 1 2
+----
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1 Entries:[1/4 EntryNormal "foo"]
+> 2 handling Ready
+  Ready MustSync=true:
+  Entries:
+  1/4 EntryNormal "foo"
+  Messages:
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:1
+> 1 receiving messages
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:1
+
+deliver-msgs drop=(3)
+----
+dropped: 1->3 MsgApp Term:1 Log:1/3 Commit:3 HeirSeq:1 Entries:[1/4 EntryNormal "foo"]
+
+status 1
+----
+1: StateReplicate match=4 next=5
+2: StateReplicate match=4 next=5 score=100
+3: StateReplicate match=3 next=5 score=255 inflight=1
+heir=3 churn=0
+heirseq=1 belief=0/0/0
+
+# Interval 1 since the block: the episode starts (the heir is still node 3).
+tick-heartbeat 1
+----
+ok
+
+stabilize 1 2
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 2 receiving messages
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+
+deliver-msgs drop=(3)
+----
+dropped: 1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+
+# Interval 2: still no ack of index 4 from the heir; not dropped yet.
+tick-heartbeat 1
+----
+ok
+
+stabilize 1 2
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 2 receiving messages
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+
+deliver-msgs drop=(3)
+----
+dropped: 1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:1
+
+status 1
+----
+1: StateReplicate match=4 next=5
+2: StateReplicate match=4 next=5 score=100
+3: StateReplicate match=3 next=5 score=255 inflight=1
+heir=3 churn=0
+heirseq=1 belief=0/0/0
+
+# Interval 3: the heir has now missed index 4 for 2 intervals, so it is
+# dropped (log below). Node 2 is picked as the new heir in the same interval:
+# heirseq goes 1 -> 2 (drop) -> 3 (node 2), churn=1. The empty MsgApp
+# announcing it makes node 2 echo BeliefSeq:3, which completes the strict
+# quorum {1, 2} at index 4, so "foo" commits without the heir.
+log-level info
+----
+ok
+
+tick-heartbeat 1
+----
+INFO 1 heir-isr: dropping heir 3: no ack of index 4 for 2 heartbeat intervals (match 3)
+INFO 1 heir changed from 3 to 0
+INFO 1 heir set to 2
+
+stabilize 1 2
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Lead:1 State:StateLeader Heir:2 HeirSeq:3
+  Messages:
+  1->2 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:2
+  1->3 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:2
+  1->2 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:3
+  1->3 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:3
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:3
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:3
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:2
+  1->2 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:3
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:3
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:2
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:2
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+> 1 handling Ready
+  Ready MustSync=false:
+  HardState Term:1 Vote:1 Commit:4
+  CommittedEntries:
+  1/4 EntryNormal "foo"
+  Messages:
+  1->2 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:3
+  1->2 MsgApp Term:1 Log:1/4 Commit:4 HeirSeq:3
+  1->3 MsgApp Term:1 Log:1/4 Commit:4 HeirSeq:3
+> 2 receiving messages
+  1->2 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:3
+  1->2 MsgApp Term:1 Log:1/4 Commit:4 HeirSeq:3
+> 2 handling Ready
+  Ready MustSync=false:
+  HardState Term:1 Vote:1 Commit:4
+  CommittedEntries:
+  1/4 EntryNormal "foo"
+  Messages:
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+> 1 receiving messages
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+  2->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+
+log-level error
+----
+ok
+
+deliver-msgs drop=(3)
+----
+dropped: 1->3 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:2
+dropped: 1->3 MsgApp Term:1 Log:1/4 Commit:3 HeirSeq:3
+dropped: 1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:3
+dropped: 1->3 MsgApp Term:1 Log:1/4 Commit:4 HeirSeq:3
+
+status 1
+----
+1: StateReplicate match=4 next=5
+2: StateReplicate match=4 next=5 score=100
+3: StateReplicate match=3 next=5 score=255 inflight=1
+heir=2 churn=1
+heirseq=3 belief=0/0/0
+
+# Node 3 rejoins: it catches up from the leader. It is no longer the heir, so
+# it does not hold up commits.
+tick-heartbeat 1
+----
+ok
+
+stabilize
+----
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:4 HeirSeq:3
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:3
+> 2 receiving messages
+  1->2 MsgHeartbeat Term:1 Log:0/0 Commit:4 HeirSeq:3
+> 3 receiving messages
+  1->3 MsgHeartbeat Term:1 Log:0/0 Commit:3 HeirSeq:3
+> 2 handling Ready
+  Ready MustSync=false:
+  Messages:
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+> 3 handling Ready
+  Ready MustSync=false:
+  Messages:
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+> 1 receiving messages
+  2->1 MsgHeartbeatResp Term:1 Log:0/0
+  3->1 MsgHeartbeatResp Term:1 Log:0/0
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->3 MsgApp Term:1 Log:1/4 Commit:4 HeirSeq:3
+> 3 receiving messages
+  1->3 MsgApp Term:1 Log:1/4 Commit:4 HeirSeq:3
+> 3 handling Ready
+  Ready MustSync=false:
+  Messages:
+  3->1 MsgAppResp Term:1 Log:1/4 Rejected (Hint: 3) BeliefSeq:3
+> 1 receiving messages
+  3->1 MsgAppResp Term:1 Log:1/4 Rejected (Hint: 3) BeliefSeq:3
+> 1 handling Ready
+  Ready MustSync=false:
+  Messages:
+  1->3 MsgApp Term:1 Log:1/3 Commit:4 HeirSeq:3 Entries:[1/4 EntryNormal "foo"]
+> 3 receiving messages
+  1->3 MsgApp Term:1 Log:1/3 Commit:4 HeirSeq:3 Entries:[1/4 EntryNormal "foo"]
+> 3 handling Ready
+  Ready MustSync=true:
+  HardState Term:1 Vote:1 Commit:4
+  Entries:
+  1/4 EntryNormal "foo"
+  CommittedEntries:
+  1/4 EntryNormal "foo"
+  Messages:
+  3->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+> 1 receiving messages
+  3->1 MsgAppResp Term:1 Log:0/4 BeliefSeq:3
+
+status 1
+----
+1: StateReplicate match=4 next=5
+2: StateReplicate match=4 next=5 score=100
+3: StateReplicate match=4 next=5 score=255
+heir=2 churn=1
+heirseq=3 belief=0/0/0

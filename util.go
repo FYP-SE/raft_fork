@@ -91,7 +91,11 @@ func DescribeHardState(hs *pb.HardState) string {
 }
 
 func DescribeSoftState(ss SoftState) string {
-	return fmt.Sprintf("Lead:%d State:%s", ss.Lead, ss.RaftState)
+	d := fmt.Sprintf("Lead:%d State:%s", ss.Lead, ss.RaftState)
+	if ss.Heir != 0 || ss.HeirSeq != 0 { // O7 ISR only; zero (omitted) otherwise
+		d += fmt.Sprintf(" Heir:%d HeirSeq:%d", ss.Heir, ss.HeirSeq)
+	}
+	return d
 }
 
 func DescribeConfState(state *pb.ConfState) string {
@@ -165,6 +169,12 @@ func describeMessageWithIndent(indent string, m *pb.Message, f EntryFormatter) s
 	}
 	if m.GetVote() != 0 {
 		fmt.Fprintf(&buf, " Vote:%d", m.GetVote())
+	}
+	if m.HeirSeq != nil {
+		fmt.Fprintf(&buf, " HeirSeq:%d", m.GetHeirSeq())
+	}
+	if m.BeliefSeq != nil {
+		fmt.Fprintf(&buf, " BeliefSeq:%d", m.GetBeliefSeq())
 	}
 	if ents := m.GetEntries(); len(ents) == 1 {
 		fmt.Fprintf(&buf, " Entries:[%s]", DescribeEntry(ents[0], f))

@@ -52,6 +52,18 @@ type BasicStatus struct {
 	// leader has triggered via maybeGracefulHandover (DESIGN.md §2.6) over
 	// this raft instance's lifetime.
 	GracefulHandoverCount uint64
+	// HeirISR reports Config.HeirISR (O7). HeirSeq is the leader's heir
+	// announcement sequence; BeliefTerm/BeliefSeq/BeliefHeir are the
+	// follower's adopted announcement (O7, heirraft-isr).
+	HeirISR                                    bool
+	HeirSeq, BeliefTerm, BeliefSeq, BeliefHeir uint64
+	// HeirISRLagDrops counts heirs dropped for ack lag (O7 rule R6) over this
+	// raft instance's lifetime.
+	HeirISRLagDrops uint64
+	// HeirISRBlockedIntervals counts heartbeat intervals in which the heir
+	// blocked commit (a strict majority had acked beyond the heir's Match
+	// and the commit index) over this raft instance's lifetime.
+	HeirISRBlockedIntervals uint64
 }
 
 func getProgressCopy(r *raft) map[uint64]tracker.Progress {
@@ -68,11 +80,18 @@ func getProgressCopy(r *raft) map[uint64]tracker.Progress {
 
 func getBasicStatus(r *raft) BasicStatus {
 	s := BasicStatus{
-		ID:                    r.id,
-		LeadTransferee:        r.leadTransferee,
-		Heir:                  r.heir,
-		HeirChurn:             r.heirChurn,
-		GracefulHandoverCount: r.gracefulHandoverCount,
+		ID:                      r.id,
+		LeadTransferee:          r.leadTransferee,
+		Heir:                    r.heir,
+		HeirChurn:               r.heirChurn,
+		GracefulHandoverCount:   r.gracefulHandoverCount,
+		HeirISR:                 r.heirISR,
+		HeirSeq:                 r.heirSeq,
+		BeliefTerm:              r.isrBelief.term,
+		BeliefSeq:               r.isrBelief.seq,
+		BeliefHeir:              r.isrBelief.heir,
+		HeirISRLagDrops:         r.heirISRLagDrops,
+		HeirISRBlockedIntervals: r.heirISRBlockedIntervals,
 	}
 	s.HardState = r.hardState()
 	s.SoftState = r.softState()

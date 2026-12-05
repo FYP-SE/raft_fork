@@ -100,6 +100,10 @@ func (r *raft) selectHeirByRTT(cands []heirCandidate, bestScore uint8, keep bool
 
 	if !keep {
 		r.logHeirRanking(healthy)
+		if !r.isrCanSetHeir(top.id) { // R5 (ISR only)
+			r.changeHeir(None)
+			return
+		}
 		r.changeHeir(top.id)
 		return
 	}
@@ -122,7 +126,7 @@ func (r *raft) selectHeirByRTT(cands []heirCandidate, bestScore uint8, keep bool
 	}
 	better := !curHealthy ||
 		(top.rtt != unknownRTT && (cur.rtt == unknownRTT || top.rtt+r.heirRTTMargin < cur.rtt))
-	if better && r.heirTenure >= r.minHeirTenure {
+	if better && r.heirTenure >= r.minHeirTenure && r.isrCanSetHeir(top.id) {
 		r.logHeirRanking(healthy)
 		r.changeHeir(top.id)
 		return

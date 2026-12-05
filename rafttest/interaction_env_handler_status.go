@@ -44,5 +44,9 @@ func (env *InteractionEnv) Status(idx int) error {
 	if st.Heir != 0 || st.HeirChurn != 0 {
 		fmt.Fprintf(env.Output, "heir=%d churn=%d\n", st.Heir, st.HeirChurn)
 	}
+	// O7: only with HeirISR on, so existing goldens are unchanged.
+	if st.HeirISR {
+		fmt.Fprintf(env.Output, "heirseq=%d belief=%d/%d/%d\n", st.HeirSeq, st.BeliefTerm, st.BeliefSeq, st.BeliefHeir)
+	}
 	return nil
 }

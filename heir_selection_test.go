@@ -30,6 +30,7 @@ func newHeirTestRaft(t *testing.T, extraVoters ...uint64) *raft {
 	r := newRaft(cfg)
 	r.becomeCandidate()
 	r.becomeLeader()
+	commitOwnTermEntryIfISR(t, r)
 	// Far enough from 0 that an "inactive" follower (LastAckTick 0) is
 	// outside the electionTimeout ack window.
 	r.leaderTicks = 1000
@@ -92,6 +93,7 @@ func TestSelectHeir_IgnoresLearner(t *testing.T) {
 	r := newRaft(cfg)
 	r.becomeCandidate()
 	r.becomeLeader()
+	commitOwnTermEntryIfISR(t, r)
 
 	last := r.raftLog.lastIndex()
 	setProgress(r, 2, true, true, 50, last)
@@ -264,9 +266,11 @@ func TestSelectHeir_DisabledIsNoOp(t *testing.T) {
 	cfg.HeirLogPriority = false
 	cfg.GracefulHandover = false
 	cfg.StabilityScorer = nil
+	cfg.HeirISR = false // O7: requires HeirElection; off under RAFT_HEIRRAFT_ISR_FORCE_ON too
 	r := newRaft(cfg)
 	r.becomeCandidate()
 	r.becomeLeader()
+	commitOwnTermEntryIfISR(t, r)
 	last := r.raftLog.lastIndex()
 	setProgress(r, 2, true, true, 255, last)
 
@@ -380,6 +384,7 @@ func TestTickHeartbeat_CheckQuorumResetDoesNotChurnHealthyHeir(t *testing.T) {
 	r := newRaft(cfg)
 	r.becomeCandidate()
 	r.becomeLeader()
+	commitOwnTermEntryIfISR(t, r)
 
 	// Mark both followers active and reporting, as real heartbeat responses
 	// would -- mirrors setEligibleHeir's style (heir_handover_test.go).

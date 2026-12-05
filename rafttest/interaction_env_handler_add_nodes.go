@@ -110,6 +110,12 @@ func (env *InteractionEnv) handleAddNodes(t *testing.T, d datadriven.TestData) e
 					return err
 				}
 				cfg.NonHeirBackoff = f
+			case "heir-isr":
+				// O7 (heirraft-isr): announcement sequence + belief echo.
+				arg.Scan(t, i, &cfg.HeirISR)
+			case "heir-isr-drop-ticks":
+				// O7 rule R6, in heartbeat intervals.
+				arg.Scan(t, i, &cfg.HeirISRDropTicks)
 			case "heir-lease":
 				// DESIGN_UPDATE.md D2.
 				arg.Scan(t, i, &cfg.HeirLease)

@@ -43,8 +43,9 @@ func TestProtoMemorySizes(t *testing.T) {
 	var m Message
 	// Message grew by two pointer-sized fields (Stability *uint32, Heir
 	// *uint64) added for HeirRaft in T4.2 (TASKS.md) -- +16 bytes on 64-bit,
-	// +8 on 32-bit.
-	assert.Equal(t, if64Bit(216, 108), unsafe.Sizeof(m), "Message size check")
+	// +8 on 32-bit. O7 (heirraft-isr) added two more (HeirSeq, BeliefSeq,
+	// both *uint64): +16 on 64-bit, +8 on 32-bit.
+	assert.Equal(t, if64Bit(232, 116), unsafe.Sizeof(m), "Message size check")
 
 	var hs HardState
 	assert.Equal(t, if64Bit(64, 32), unsafe.Sizeof(hs), "HardState size check")

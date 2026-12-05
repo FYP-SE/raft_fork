@@ -140,6 +140,7 @@ func TestResetRandomizedElectionTimeout_DisabledIsVanilla(t *testing.T) {
 	cfg.HeirLogPriority = false
 	cfg.GracefulHandover = false
 	cfg.StabilityScorer = nil
+	cfg.HeirISR = false // O7: requires HeirElection; off under RAFT_HEIRRAFT_ISR_FORCE_ON too
 	r := newRaft(cfg)
 	r.knownHeir = 2 // even if soft state somehow got set, disabled must win
 	assertVanillaDistribution(t, r)

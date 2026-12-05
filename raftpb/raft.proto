@@ -104,6 +104,10 @@ message Message {
 	// (not 14) because 14 is already taken by responses above.
 	optional uint32      stability   = 15;
 	optional uint64      heir        = 16;
+	// O7 heirraft-isr: leader heir announcement sequence; set only when HeirISR on and seq>0
+	optional uint64      heir_seq    = 17;
+	// O7: follower's current-term heir belief seq echoed on MsgAppResp; set only when HeirISR on and seq>0
+	optional uint64      belief_seq  = 18;
 }
 
 message HardState {

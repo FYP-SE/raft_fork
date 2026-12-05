@@ -40,10 +40,18 @@ var (
 type SoftState struct {
 	Lead      uint64 // must use atomic operations to access; keep 64-bit aligned.
 	RaftState StateType
+
+	// Heir and HeirSeq (O7, heirraft-isr) are the leader's current heir and
+	// its announcement sequence. Populated only with Config.HeirISR on (zero
+	// otherwise, so Ready emission is unchanged with ISR off), so a change
+	// shows up in Ready.SoftState for observability.
+	Heir    uint64
+	HeirSeq uint64
 }
 
 func (a *SoftState) equal(b *SoftState) bool {
-	return a.Lead == b.Lead && a.RaftState == b.RaftState
+	return a.Lead == b.Lead && a.RaftState == b.RaftState &&
+		a.Heir == b.Heir && a.HeirSeq == b.HeirSeq
 }
 
 // Ready encapsulates the entries and messages that are ready to read,
