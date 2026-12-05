@@ -104,6 +104,114 @@ MCSend(msg) ==
         /\ msg.mtype = AppendEntriesRequest
     /\ etcd!Send(msg)
 
+\* O7: bound heir announcements per leader term
+CONSTANT HeirChangeLimit
+ASSUME HeirChangeLimit \in Nat
+
+MCSetHeir(i, h) ==
+    /\ heirSeq[i] < HeirChangeLimit
+    /\ etcd!SetHeir(i, h)
+MCDropHeir(i) ==
+    /\ heirSeq[i] < HeirChangeLimit
+    /\ etcd!DropHeir(i)
+
+\* O7 models run on a fixed membership (no reconfiguration actions).
+mc_etcdSpecStatic ==
+    /\ Init
+    /\ [][Next]_vars
+
+\* O7Directed (counterexample hunting only; prunes behaviours, never adds
+\* any, so a violation found is a real behaviour of the unpruned model):
+\* only s1 may time out in term 1 and only s2 in term 2; only s1 may crash.
+CONSTANT O7Directed
+O7First  == CHOOSE x \in InitServer : TRUE
+O7Second == CHOOSE x \in InitServer \ {O7First} : TRUE
+O7TimeoutAllowed(i) ==
+    O7Directed => \/ currentTerm[i] = 1 /\ i = O7First
+                  \/ /\ currentTerm[i] = 2 /\ i = O7Second
+                     \* no election while the term-2 leader is alive
+                     /\ \A k \in Server : state[k] # Leader
+MCTimeoutO7(i) ==
+    /\ O7TimeoutAllowed(i)
+    /\ MCTimeout(i)
+
+\* Crash/restart: leaders only when O7LeaderCrashOnly, else any server.
+CONSTANT O7LeaderCrashOnly
+MCRestart(i) ==
+    /\ O7LeaderCrashOnly => state[i] = Leader
+    /\ O7Directed => i = O7First
+    /\ etcd!Restart(i)
+
+\* O7FullAppend: AppendEntries always carries the whole suffix to the
+\* leader's last entry (prunes partial-range sends).
+CONSTANT O7FullAppend
+
+\* State constraint: bound messages in flight (sent or pending).
+CONSTANT MaxInFlight
+O7Constraint ==
+    BagCardinality(messages) + BagCardinality(pendingMessages) <= MaxInFlight
+
+\* O7 reduced next-state relation (state-space bound): all NextAsync
+\* actions except SendSnapshot and StepDownToFollower, plus crash/restart
+\* of any server and message loss. No message duplication.
+NextO7 ==
+    \/ \E i,j \in Server : etcd!RequestVote(i, j)
+    \/ \E i \in Server : etcd!BecomeLeader(i)
+    \/ \E i \in Server : ClientRequest(i, 0)
+    \/ \E i \in Server : etcd!AdvanceCommitIndex(i)
+    \/ \E i,j \in Server : \E b,e \in matchIndex[i][j]+1..Len(log[i])+1 :
+           /\ O7FullAppend => e = Len(log[i]) + 1
+           /\ etcd!AppendEntries(i, j, <<b,e>>)
+    \/ \E i \in Server : etcd!AppendEntriesToSelf(i)
+    \/ \E i,j \in Server : etcd!Heartbeat(i, j)
+    \/ \E m \in DOMAIN messages : etcd!Receive(m)
+    \/ \E i \in Server : MCTimeoutO7(i)
+    \/ \E i \in Server : etcd!Ready(i)
+    \/ \E i, h \in Server : SetHeir(i, h)
+    \/ \E i \in Server : DropHeir(i)
+    \/ \E i \in Server : MCRestart(i)
+    \/ \E m \in DOMAIN messages : etcd!DropMessage(m)
+
+\* O7 mid-run initial state (bounded-depth aid): O7First is leader of term 2
+\* and its first own-term entry (index n+1, n = bootstrap entries) is
+\* replicated, persisted and known committed on every server; followers
+\* have accepted the term-2 "no heir" announcement (seq 0). This state is
+\* reachable from the bootstrap state (election of O7First in term 2,
+\* one client request, replication, commit, heartbeats), so every
+\* behaviour from it is a behaviour of the full model.
+O7MidLog == Append(BootstrapLog, [term |-> 2, type |-> ValueEntry, value |-> [val |-> 0]])
+O7MidInit ==
+    /\ messages = EmptyBag
+    /\ pendingMessages = EmptyBag
+    /\ currentTerm = [i \in Server |-> 2]
+    /\ state = [i \in Server |-> IF i = O7First THEN Leader ELSE Follower]
+    /\ votedFor = [i \in Server |-> O7First]
+    /\ log = [i \in Server |-> O7MidLog]
+    /\ commitIndex = [i \in Server |-> Len(O7MidLog)]
+    /\ votesResponded = [i \in Server |-> IF i = O7First THEN Server ELSE {}]
+    /\ votesGranted = [i \in Server |-> IF i = O7First THEN Server ELSE {}]
+    /\ matchIndex = [i \in Server |-> [j \in Server |-> IF i = O7First THEN Len(O7MidLog) ELSE 0]]
+    /\ pendingConfChangeIndex = [i \in Server |-> 0]
+    /\ config = [i \in Server |-> [jointConfig |-> <<InitServer, {}>>, learners |-> {}]]
+    /\ reconfigCount = 0
+    /\ durableState = [i \in Server |-> [currentTerm |-> 2, votedFor |-> O7First,
+                         log |-> Len(O7MidLog), commitIndex |-> Len(O7MidLog),
+                         config |-> [jointConfig |-> <<InitServer, {}>>, learners |-> {}]]]
+    /\ heir = [i \in Server |-> Nil]
+    /\ heirSeq = [i \in Server |-> 0]
+    /\ knownHeir = [i \in Server |-> IF i = O7First THEN [term |-> 0, seq |-> 0, heir |-> Nil]
+                                                   ELSE [term |-> 2, seq |-> 0, heir |-> Nil]]
+    /\ ackedHeir = [i \in Server |-> [j \in Server |->
+                         IF i = O7First /\ j # O7First THEN [seq |-> 0, heir |-> Nil] ELSE NoAck]]
+
+mc_etcdSpecO7Mid ==
+    /\ O7MidInit
+    /\ [][NextO7]_vars
+
+mc_etcdSpecO7 ==
+    /\ Init
+    /\ [][NextO7]_vars
+
 mc_etcdSpec ==   
     /\ Init
     /\ [][NextDynamic]_vars
